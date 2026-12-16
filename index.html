@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EU Population Quiz</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="home" class="home">
+      <div class="eyebrow">LIVE TEAM GAME</div>
+      <h1>EU POPULATION<br><span>QUIZ SHOW</span></h1>
+      <p class="lead">Європейська демографія. Дві команди. Один переможець.</p>
+      <div class="home-actions">
+        <a class="btn primary" href="/host">Панель організатора</a>
+        <a class="btn ghost" href="/screen">Екран учасників</a>
+      </div>
+      <p class="muted">Для гри на двох пристроях відкрийте панель організатора на ноутбуці, а екран учасників — на телевізорі або другому пристрої.</p>
+    </section>
+
+    <section id="host" class="hidden">
+      <header class="topbar"><div><div class="eyebrow">CONTROL ROOM</div><h1>Панель організатора</h1></div><a href="/" class="small-link">На головну</a></header>
+      <div id="host-connect" class="panel connect-panel">
+        <h2>Створити гру</h2><p>Створи кімнату. На екрані учасників потрібно буде ввести її код.</p>
+        <button id="create-room" class="btn primary">Створити кімнату</button>
+        <div id="host-error" class="error"></div>
+      </div>
+      <div id="host-controls" class="hidden">
+        <div class="room-strip"><div><span class="muted">КОД КІМНАТИ</span><strong id="room-code">------</strong></div><button id="copy-screen" class="btn ghost compact">Скопіювати адресу екрана</button></div>
+        <div class="score-row">
+          <div class="score-card yellow-card"><span>ЖОВТІ</span><strong id="host-yellow-score">0</strong><div class="score-buttons"><button data-team="yellow" data-delta="-1">−</button><button data-team="yellow" data-delta="1">+</button></div></div>
+          <div class="score-card blue-card"><span>СИНІ</span><strong id="host-blue-score">0</strong><div class="score-buttons"><button data-team="blue" data-delta="-1">−</button><button data-team="blue" data-delta="1">+</button></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="eyebrow">GAME CONTROL</div><h2>Питання та раунди</h2></div><span id="question-count" class="pill">0 / 12</span></div>
+          <div class="question-picker"><label for="question-select">Обрати запитання</label><select id="question-select"></select><button id="show-question" class="btn primary">Вивести запитання</button></div>
+          <div id="host-question" class="host-question muted">Ще не обрано запитання.</div>
+          <div class="guess-controls">
+            <div class="guess-control yellow-text"><label for="yellow-guess">Прогноз ЖОВТИХ <b id="yellow-value">50%</b></label><input id="yellow-guess" type="range" min="0" max="100" value="50"></div>
+            <div class="guess-control blue-text"><label for="blue-guess">Прогноз СИНІХ <b id="blue-value">50%</b></label><input id="blue-guess" type="range" min="0" max="100" value="50"></div>
+          </div>
+          <div class="timer-controls">
+            <label>Таймер <select id="timer-duration"><option value="20">20 секунд</option><option value="30" selected>30 секунд</option><option value="45">45 секунд</option><option value="60">60 секунд</option></select></label>
+            <button id="timer-start" class="btn ghost">Старт</button><button id="timer-pause" class="btn ghost">Пауза</button><button id="timer-reset" class="btn ghost">Скинути</button>
+          </div>
+          <div class="host-actions"><button id="reveal" class="btn primary" disabled>Показати відповідь і визначити переможця</button><button id="finish" class="btn ghost">Завершити гру</button><button id="reset-game" class="btn danger">Скинути гру</button></div>
+          <div id="answer-preview" class="answer-preview hidden"></div>
+        </div>
+        <div class="panel"><div class="eyebrow">QUESTION BANK</div><h2>Усі запитання</h2><div id="question-bank" class="bank-list"></div></div>
+      </div>
+    </section>
+
+    <section id="screen" class="hidden">
+      <div id="screen-join" class="join-screen">
+        <div class="eyebrow">LIVE GAME SCREEN</div><h1>EU POPULATION<br><span>QUIZ SHOW</span></h1>
+        <p>Введи код кімнати, який показує організатор.</p>
+        <div class="join-box"><input id="join-code" inputmode="numeric" maxlength="6" placeholder="000000"><button id="join-room" class="btn primary">Приєднатися</button></div>
+        <div id="screen-error" class="error"></div>
+      </div>
+      <div id="game-screen" class="hidden">
+        <header class="screen-header"><div class="eyebrow">EU POPULATION QUIZ SHOW</div><div class="screen-room">КІМНАТА <b id="screen-code">------</b></div></header>
+        <div class="screen-scores">
+          <div class="screen-team yellow-card"><span>ЖОВТІ</span><strong id="screen-yellow-score">0</strong></div>
+          <div class="round-label"><span id="screen-round">ГОТОВІ?</span><small id="screen-category">ОЧІКУЄМО НА ОРГАНІЗАТОРА</small></div>
+          <div class="screen-team blue-card"><span>СИНІ</span><strong id="screen-blue-score">0</strong></div>
+        </div>
+        <div class="screen-main">
+          <div id="screen-question" class="screen-question">Гра скоро розпочнеться!</div>
+          <div class="timer-wrap"><div id="screen-timer" class="screen-timer">30</div><span>СЕКУНД</span></div>
+          <div class="reveal-area">
+            <div class="reveal-caption">ПРАВИЛЬНА ВІДПОВІДЬ</div>
+            <div id="screen-answer" class="screen-answer">?</div>
+            <div id="screen-fact" class="screen-fact">Очікуємо на початок раунду…</div>
+          </div>
+          <div class="guess-bars">
+            <div class="bar-team"><div class="bar-label"><b>ЖОВТІ</b><span id="screen-yellow-guess">—</span></div><div class="bar-track"><div id="screen-yellow-bar" class="bar-fill yellow-fill"></div></div></div>
+            <div class="bar-team"><div class="bar-label"><b>СИНІ</b><span id="screen-blue-guess">—</span></div><div class="bar-track"><div id="screen-blue-bar" class="bar-fill blue-fill"></div></div></div>
+          </div>
+          <div id="screen-winner" class="screen-winner hidden"></div>
+          <div id="screen-source" class="screen-source"></div>
+        </div>
+        <footer class="screen-footer">СТАТИСТИКА: EUROSTAT · ДЕМОГРАФІЯ ЄВРОПЕЙСЬКОГО СОЮЗУ</footer>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
